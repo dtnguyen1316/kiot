@@ -1,8 +1,7 @@
 {
-  "appId": "com.dtnguyen.quanlykho",
+  "appId": "com.quanly.khohang",
   "appName": "Quản Lý Kho",
   "webDir": "www",
-  "backgroundColor": "#0f172a",
-  "server": { "androidScheme": "https" },
-  "android": { "allowMixedContent": false, "webContentsDebuggingEnabled": false }
+  "backgroundColor": "#12302d",
+  "android": { "adjustMarginsForEdgeToEdge": "force", "allowMixedContent": false }
 }

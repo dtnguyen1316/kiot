@@ -1,22 +1,18 @@
-# Quản Lý Kho – App Android (Oppo Find X9)
+# Quản Lý Kho – app Android (Oppo Find X9)
 
-App này nạp đúng trang web của bạn nên **dùng chung Firebase**: sửa trên điện thoại thì web thấy ngay, và ngược lại (real-time, không cần cấu hình thêm).
+App bọc đúng file web `www/index.html` trong WebView (Capacitor). Dữ liệu dùng chung Firebase Realtime Database với bản web, nên app và web tự đồng bộ thời gian thực. Cần có internet.
 
-## Build APK (không cần cài Android Studio)
-1. Tạo repo GitHub mới (ví dụ `quan-ly-kho-app`), upload **toàn bộ** thư mục này (nhớ cả thư mục ẩn `.github`).
-2. Vào tab **Actions** → **Build APK** → **Run workflow** (hoặc tự chạy khi push lên nhánh `main`).
-3. Chờ khoảng 5–8 phút → mở lần chạy xong → mục **Artifacts** → tải `QuanLyKho-apk` → giải nén ra `app-debug.apk`.
-4. Chép APK vào Oppo Find X9, mở file, cho phép "Cài đặt từ nguồn này" → cài.
+## Cách 1: build trên GitHub (không cần cài Android Studio)
+1. Tạo repo GitHub, đẩy toàn bộ thư mục này lên (giữ nguyên `.github`).
+2. Vào tab Actions, chạy "Build APK". Chờ khoảng 5 phút.
+3. Tải `quan-ly-kho-apk` ở cuối trang chạy xong, giải nén ra `app-debug.apk`.
+4. Chép vào Oppo, mở file, cho phép "Cài đặt từ nguồn không xác định" khi máy hỏi.
 
-## Cập nhật giao diện sau này
-Sửa `www/index.html` rồi push lại → Actions build APK mới. File này cũng dùng được cho web (đăng lên GitHub Pages như cũ).
+## Cách 2: build trên máy (Node 20, JDK 21, Android Studio)
+    npm install
+    npx cap add android
+    npx cap sync android
+    npx cap open android   # Build > Build APK(s)
 
-## Đã xử lý cho app
-- Xuất Excel/PDF/CSV/sao lưu: mở bảng chia sẻ của Android (lưu vào Files, gửi Zalo, Drive…) vì WebView không tự tải file.
-- Nút Back: đóng menu/cửa sổ đang mở, hết thì thu app xuống nền.
-- Thanh trạng thái khớp màu, tắt kéo-giật khi cuộn.
-
-## Lưu ý
-- Cần có mạng để tải thư viện (Tailwind, Chart.js…) và đồng bộ; mất mạng thì chỉ xem được dữ liệu đã lưu trên máy.
-- APK debug dùng để cài trực tiếp. Muốn đưa lên Google Play cần ký bản release.
-- Nếu cũng muốn cài như app từ web (không cần APK): mở trang bằng Chrome → Menu → "Thêm vào màn hình chính" (đã có manifest + icon; nhớ upload `manifest.webmanifest`, `icon-192.png`, `icon-512.png` cùng `index.html`).
+## Cập nhật sau này
+Sửa `www/index.html`, rồi chạy lại workflow (hoặc `npx cap sync android` và build lại).
